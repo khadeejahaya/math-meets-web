@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Math and Money</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin:0; padding:0; background:#f5f5f5; color:#333; }
+    header { background:#2d89ef; color:white; padding:20px; text-align:center; }
+    nav a { margin:0 15px; color:white; text-decoration:none; font-weight:bold; }
+    nav a:hover { text-decoration:underline; }
+    section { padding:30px; background:white; margin:20px; border-radius:10px; }
+    footer { text-align:center; padding:10px; background:#333; color:white; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Math Meets Web</h1>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="daily-life.html">Daily Life</a>
+      <a href="mathematicians.html">Mathematicians</a>
+      <a href="geometry.html">Geometry</a>
+      <a href="fun.html">Fun</a>
+      <a href="money.html">Money</a>
+    </nav>
+  </header>
+  <section>
+    <h2>Math and Money</h2>
+    <ul>
+      <li><b>Interest:</b> Banks calculate using percentages.</li>
+      <li><b>Discounts:</b> Calculate savings in sales.</li>
+      <li><b>Budgeting:</b> Track your income and expenses.</li>
+    </ul>
+    <h3>Discount Calculator</h3>
+    <input type="number" id="price" placeholder="Price">
+    <input type="number" id="discount" placeholder="Discount %">
+    <button onclick="calcDiscount()">Calculate</button>
+    <p id="result"></p>
+    <script>
+      function calcDiscount(){
+        let price = document.getElementById("price").value;
+        let discount = document.getElementById("discount").value;
+        if(price && discount){
+          let finalPrice = price - (price * discount / 100);
+          document.getElementById("result").innerText = "Final Price: " + finalPrice.toFixed(2);
+        } else { document.getElementById("result").innerText = "Please enter both values!"; }
+      }
+    </script>
+  </section>
+  <footer><p>Created by Haya | Math Meets Web Project</p></footer>
+</body>
+</html>
